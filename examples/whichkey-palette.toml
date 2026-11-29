@@ -1,0 +1,416 @@
+# Example tree for tmux-whichkey-palette.
+#
+# `bind = "prefix:l"` reads the command from the live tmux prefix table.
+# `command` is a complete tmux command. `prompt = true` opens the inline
+# argument editor. `confirm = true` asks before running.
+
+root = "root"
+
+[menus.root]
+title = "Keys"
+
+[[menus.root.items]]
+key = "w"
+label = "Windows"
+hint = "Switch, split, rotate, rename or close windows."
+menu = "windows"
+icon = "󰖯"
+color = "blue"
+
+[[menus.root.items]]
+key = "p"
+label = "Panes"
+hint = "Move, resize, mark or rearrange panes."
+menu = "panes"
+icon = "󰕰"
+color = "green"
+
+[[menus.root.items]]
+key = "s"
+label = "Sessions"
+hint = "Choose, create or rename sessions."
+menu = "sessions"
+icon = "󰒋"
+color = "magenta"
+
+[[menus.root.items]]
+key = "y"
+label = "Copy"
+hint = "Copy mode, buffers and paste."
+menu = "copy"
+icon = "󰆏"
+color = "brightyellow"
+
+[[menus.root.items]]
+separator = true
+
+[[menus.root.items]]
+key = "space"
+label = "Run"
+hint = "Open tmux's command prompt."
+command = "command-prompt"
+icon = "󰆍"
+color = "green"
+
+[[menus.root.items]]
+key = "~"
+label = "Show messages"
+hint = "Show recent tmux messages."
+command = "show-messages"
+icon = "󰍡"
+color = "brightmagenta"
+
+[[menus.root.items]]
+key = "?"
+label = "All bindings"
+hint = "List every key binding with its note."
+command = "list-keys -N"
+icon = "󰌌"
+color = "brightcyan"
+
+
+[menus.windows]
+title = "Windows"
+
+[[menus.windows.items]]
+key = "l"
+label = "Last"
+hint = "Switch to the previously active window."
+bind = "prefix:l"
+icon = "󰋚"
+color = "blue"
+
+[[menus.windows.items]]
+key = "w"
+label = "Choose"
+hint = "Pick a window from a tree."
+bind = "prefix:w"
+icon = "󰍉"
+color = "blue"
+
+[[menus.windows.items]]
+key = "p"
+label = "Previous"
+hint = "Move to the previous window."
+bind = "prefix:p"
+icon = "󰁍"
+color = "blue"
+
+[[menus.windows.items]]
+key = "n"
+label = "Next"
+hint = "Move to the next window."
+bind = "prefix:n"
+icon = "󰁔"
+color = "blue"
+
+[[menus.windows.items]]
+key = "c"
+label = "New"
+hint = "Create a window in the current directory."
+bind = "prefix:c"
+icon = "󰐕"
+color = "blue"
+
+[[menus.windows.items]]
+separator = true
+
+[[menus.windows.items]]
+key = "L"
+label = "Layout"
+hint = "Choose a pane layout."
+menu = "layouts"
+icon = "󰕳"
+color = "cyan"
+
+[[menus.windows.items]]
+key = "%"
+label = "Split left/right"
+hint = "Split the active pane vertically."
+bind = "prefix:%"
+icon = "󰯌"
+color = "green"
+
+[[menus.windows.items]]
+key = "-"
+label = "Split top/bottom"
+hint = "Split the active pane horizontally."
+command = "split-window"
+icon = "󰯋"
+color = "green"
+
+[[menus.windows.items]]
+separator = true
+
+[[menus.windows.items]]
+key = ","
+label = "Rename"
+hint = "Rename the current window."
+command = "rename-window"
+prompt = true
+icon = "󰏫"
+color = "blue"
+
+[[menus.windows.items]]
+key = "X"
+label = "Close"
+hint = "Close the current window."
+command = "kill-window"
+confirm = true
+icon = "󰅖"
+color = "red"
+
+
+[menus.layouts]
+title = "Layout"
+
+[[menus.layouts.items]]
+key = "l"
+label = "Next"
+hint = "Cycle to the next layout."
+command = "next-layout"
+icon = "󰁔"
+color = "cyan"
+
+[[menus.layouts.items]]
+key = "t"
+label = "Tiled"
+hint = "Tile all panes evenly."
+command = "select-layout tiled"
+icon = "󰕰"
+color = "cyan"
+
+[[menus.layouts.items]]
+key = "h"
+label = "Horizontal"
+hint = "Stack panes in equal rows."
+command = "select-layout even-horizontal"
+icon = "󰕲"
+color = "cyan"
+
+[[menus.layouts.items]]
+key = "v"
+label = "Vertical"
+hint = "Place panes in equal columns."
+command = "select-layout even-vertical"
+icon = "󰕭"
+color = "cyan"
+
+[[menus.layouts.items]]
+key = "H"
+label = "Horizontal main"
+hint = "Main pane on top."
+command = "select-layout main-horizontal"
+icon = "󰕲"
+color = "cyan"
+
+[[menus.layouts.items]]
+key = "V"
+label = "Vertical main"
+hint = "Main pane on the left."
+command = "select-layout main-vertical"
+icon = "󰕭"
+color = "cyan"
+
+
+[menus.panes]
+title = "Panes"
+
+[[menus.panes.items]]
+key = "l"
+label = "Last"
+hint = "Switch to the previously active pane."
+command = "last-pane"
+icon = "󰋚"
+color = "green"
+
+[[menus.panes.items]]
+key = "q"
+label = "Choose"
+hint = "Show pane numbers."
+bind = "prefix:q"
+icon = "󰍉"
+color = "green"
+
+[[menus.panes.items]]
+separator = true
+
+[[menus.panes.items]]
+key = "h"
+label = "Left"
+hint = "Move focus one pane left."
+command = "select-pane -L"
+icon = "󰁍"
+color = "green"
+
+[[menus.panes.items]]
+key = "j"
+label = "Down"
+hint = "Move focus one pane down."
+command = "select-pane -D"
+icon = "󰁅"
+color = "green"
+
+[[menus.panes.items]]
+key = "k"
+label = "Up"
+hint = "Move focus one pane up."
+command = "select-pane -U"
+icon = "󰁝"
+color = "green"
+
+[[menus.panes.items]]
+key = "R"
+label = "Right"
+hint = "Move focus one pane right."
+command = "select-pane -R"
+icon = "󰁔"
+color = "green"
+
+[[menus.panes.items]]
+separator = true
+
+[[menus.panes.items]]
+key = "z"
+label = "Zoom"
+hint = "Zoom the active pane."
+bind = "prefix:z"
+icon = "󰍋"
+color = "green"
+
+[[menus.panes.items]]
+key = "r"
+label = "Resize"
+hint = "Resize the active pane."
+menu = "resize"
+icon = "󰩨"
+color = "green"
+
+[[menus.panes.items]]
+key = "!"
+label = "Break"
+hint = "Break the pane into its own window."
+bind = "prefix:!"
+icon = "󱂬"
+color = "green"
+
+[[menus.panes.items]]
+separator = true
+
+[[menus.panes.items]]
+key = "m"
+label = "Mark"
+hint = "Mark the active pane."
+bind = "prefix:m"
+icon = "󰃀"
+color = "green"
+
+[[menus.panes.items]]
+key = "M"
+label = "Unmark"
+hint = "Clear the pane mark."
+bind = "prefix:M"
+icon = "󰃃"
+color = "green"
+
+[[menus.panes.items]]
+key = "X"
+label = "Close"
+hint = "Close the active pane."
+command = "kill-pane"
+confirm = true
+icon = "󰅖"
+color = "red"
+
+
+[menus.resize]
+title = "Resize"
+
+[[menus.resize.items]]
+key = "h"
+label = "Left"
+hint = "Resize the pane left."
+command = "resize-pane -L"
+icon = "󰁍"
+color = "green"
+
+[[menus.resize.items]]
+key = "j"
+label = "Down"
+hint = "Resize the pane down."
+command = "resize-pane -D"
+icon = "󰁅"
+color = "green"
+
+[[menus.resize.items]]
+key = "k"
+label = "Up"
+hint = "Resize the pane up."
+command = "resize-pane -U"
+icon = "󰁝"
+color = "green"
+
+[[menus.resize.items]]
+key = "l"
+label = "Right"
+hint = "Resize the pane right."
+command = "resize-pane -R"
+icon = "󰁔"
+color = "green"
+
+
+[menus.sessions]
+title = "Sessions"
+
+[[menus.sessions.items]]
+key = "s"
+label = "Choose"
+hint = "Pick a session from a tree."
+bind = "prefix:s"
+icon = "󰍉"
+color = "magenta"
+
+[[menus.sessions.items]]
+key = "n"
+label = "New"
+hint = "Create a new session."
+command = "new-session"
+icon = "󰐕"
+color = "magenta"
+
+[[menus.sessions.items]]
+key = "r"
+label = "Rename"
+hint = "Rename the current session."
+command = "rename-session"
+prompt = true
+icon = "󰏫"
+color = "magenta"
+
+
+[menus.copy]
+title = "Copy"
+
+[[menus.copy.items]]
+key = "c"
+label = "Copy mode"
+hint = "Enter copy mode."
+command = "copy-mode"
+icon = "󰆏"
+color = "brightyellow"
+
+[[menus.copy.items]]
+key = "l"
+label = "List buffers"
+hint = "List paste buffers."
+command = "list-buffers"
+icon = "󰉹"
+color = "yellow"
+
+[[menus.copy.items]]
+key = "p"
+label = "Paste"
+hint = "Paste the most recent buffer."
+command = "paste-buffer"
+icon = "󰆒"
+color = "yellow"
